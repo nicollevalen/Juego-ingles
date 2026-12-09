@@ -3,7 +3,7 @@
 /*
   Colores del juego (son los de Tailwind; usar siempre estos para que todo combine):
   - Principal, botones y acierto: green-600 / green-700 (fondo suave green-100)
-  - Error y vidas: red-500 / red-800 (fondo suave red-100)
+  - Error y vidas: red-500 a red-800 (fondo suave red-50 o red-100)
   - XP y barra de avance: amber-400
   - Opción escogida: sky-500 (fondo suave sky-50)
   - Textos y bordes: slate-600 / slate-300 / slate-200
