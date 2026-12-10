@@ -26,7 +26,7 @@ function manejarErrores(err, req, res, next) {
         return res.status(400).json({ error: "El cuerpo no es un JSON valido" });
     }
 
-    if (err.code === "23505") return res.status(409).json({ error: "Ya existe un registro con esos datos" });
+    if (err.code === "23505") return res.status(409).json({ error: "Ya existe un registro con ese valor" });
     if (err.code === "23503") return res.status(400).json({ error: "El registro relacionado no existe" });
 
     console.error(err);
