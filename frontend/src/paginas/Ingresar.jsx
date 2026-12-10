@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { api } from "../api/cliente";
 import { useSesion } from "../sesion/Sesion";
 import Campo from "../componentes/Campo";
+import SesionDePrueba from "../componentes/SesionDePrueba"; // se borra el jueves 17
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -54,6 +55,7 @@ export default function Ingresar() {
         </button>
       </form>
       <p className="mt-4 text-center">¿No tienes cuenta? <Link to="/registro" className="text-green-700 underline">Créala aquí</Link></p>
+      {import.meta.env.DEV && <SesionDePrueba />}
     </main>
   );
 }
