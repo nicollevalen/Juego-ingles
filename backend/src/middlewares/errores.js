@@ -15,8 +15,8 @@ function noEncontrado(req, res) {
 function manejarErrores(err, req, res, next) {
     if (err instanceof ZodError) {
         return res.status(400).json({
-            error: "Datos invalidos",
-            detalles: err.issues.map((i) => ({ campo: i.path.join("."), mensaje: i.mensaje })),
+            error: "Datos inválidos",
+            detalles: err.issues.map((i) => ({ campo: i.path.join("."), mensaje: i.message })),
         });
     }
 
@@ -30,7 +30,7 @@ function manejarErrores(err, req, res, next) {
     if (err.code === "23503") return res.status(400).json({ error: "El registro relacionado no existe" });
 
     console.error(err);
-    res.status(500).json({ error: "Algo salio mal, intenta de nuevo" });
+    res.status(500).json({ error: "Algo salió mal, intenta de nuevo" });
 }
 
 module.exports = { ErrorApi, noEncontrado, manejarErrores};

@@ -223,9 +223,9 @@ el que manda.
 
 ## Para revisar juntos (Nicoll)
 
-- [ ] Los nombres de los campos de la sección "Los objetos" son los de tu código.
-- [ ] `GET /api/auth/yo` no trae el correo porque sale del token. El frontend hoy no lo usa: la
+- [x] Los nombres de los campos de la sección "Los objetos" son los de tu código.
+- [x] `GET /api/auth/yo` no trae el correo porque sale del token. El frontend hoy no lo usa: la
       sesión queda guardada en el navegador al entrar. ¿Lo dejamos así?
-- [ ] El mapa puede pedir solo `GET /api/progreso`, porque ya trae los niveles. `GET /api/niveles`
+- [x] El mapa puede pedir solo `GET /api/progreso`, porque ya trae los niveles. `GET /api/niveles`
       se queda para el panel del administrador.
-- [ ] El mensaje de `DELETE /api/ejercicios/:id` es "Ejercicio borrado".
+- [x] El mensaje de `DELETE /api/ejercicios/:id` es "Ejercicio borrado".
