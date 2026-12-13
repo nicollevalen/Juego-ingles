@@ -3,23 +3,10 @@ import { useNavigate } from "react-router";
 import { useSesion } from "../sesion/Sesion";
 import BarraProgreso from "../componentes/BarraProgreso";
 import Mascota from "../componentes/Mascota";
-
-// Hasta el jueves 17: datos de mentira con la forma de GET /api/progreso (docs/api.md),
-// los mismos del dibujo del mapa en la idea.
-const PROGRESO_DE_MENTIRA = {
-  xpTotal: 260,
-  niveles: [
-    { id: 1, nombre: "Saludos y presentaciones", descripcion: "", orden: 1, metaXp: 150, totalEjercicios: 15, xp: 170, estado: "superado" },
-    { id: 2, nombre: "Números", descripcion: "", orden: 2, metaXp: 150, totalEjercicios: 15, xp: 90, estado: "abierto" },
-    { id: 3, nombre: "Colores", descripcion: "", orden: 3, metaXp: 150, totalEjercicios: 15, xp: 0, estado: "bloqueado" },
-    { id: 4, nombre: "Familia", descripcion: "", orden: 4, metaXp: 150, totalEjercicios: 15, xp: 0, estado: "bloqueado" },
-    { id: 5, nombre: "Verbo to be", descripcion: "", orden: 5, metaXp: 150, totalEjercicios: 15, xp: 0, estado: "bloqueado" },
-  ],
-};
-
+// Hasta el jueves 17: GET /api/progreso del servidor de mentira (src/api/deMentira.js).
 // Jueves 17: cambiar esta línea por  const pedirProgreso = () => api("/progreso");
 // (e importar { api } de "../api/cliente").
-const pedirProgreso = () => new Promise((listo) => setTimeout(() => listo(PROGRESO_DE_MENTIRA), 300));
+import { progreso as pedirProgreso } from "../api/deMentira";
 
 const MENSAJE_BLOQUEADO = "Supera el nivel anterior para desbloquearlo";
 

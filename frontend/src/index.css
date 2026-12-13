@@ -9,5 +9,10 @@
   - Textos y bordes: slate-600 / slate-300 / slate-200
   Plantilla de pantalla: juego centrado y angosto (mx-auto max-w-md p-6),
   formularios max-w-sm, panel del administrador max-w-5xl.
-  La sección 3.10 de la guía agrega aquí las animaciones.
+  La sección 3.10 de la guía agrega aquí las animaciones (lunes 14).
 */
+
+/* Fichas de "arma la frase" (sección 3.8) */
+.ficha {
+  @apply rounded-lg border-2 border-slate-300 bg-white px-3 py-2 text-lg shadow-sm;
+}
