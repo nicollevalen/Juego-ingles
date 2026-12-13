@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useSesion } from "../sesion/Sesion";
 import BarraProgreso from "../componentes/BarraProgreso";
+import Mascota from "../componentes/Mascota";
 
 // Hasta el jueves 17: datos de mentira con la forma de GET /api/progreso (docs/api.md),
 // los mismos del dibujo del mapa en la idea.
@@ -79,9 +80,11 @@ export default function Mapa() {
         </button>
       </header>
 
-      {/* Viernes 11 (sección 3.7): aquí va la mascota en estado "saluda". */}
+      <div className="mt-4 flex justify-center">
+        <Mascota estado="saluda" />
+      </div>
 
-      <h2 className="mt-8 mb-4 text-lg font-bold text-slate-600">Tus niveles</h2>
+      <h2 className="mt-4 mb-4 text-lg font-bold text-slate-600">Tus niveles</h2>
 
       {error ? (
         <div role="alert" className="rounded-lg bg-red-50 p-4 text-red-700">
