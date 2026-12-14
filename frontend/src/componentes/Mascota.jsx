@@ -26,7 +26,7 @@ export default function Mascota({ estado = "normal", tamano = 140 }) {
       alt={`Mascota ${estado.replace("_", " ")}`}
       width={tamano}
       height={tamano}
-      className={`select-none ${ANIMACION[estado]}`}
+      className={`origin-bottom select-none ${ANIMACION[estado]}`} // se mueve desde los pies
       draggable="false"
     />
   );

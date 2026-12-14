@@ -22,15 +22,28 @@ export default function Leccion() {
   const [enviando, setEnviando] = useState(false);
   const [final, setFinal] = useState(null);
   const [error, setError] = useState("");
-  const pedida = useRef(false);
+  const [intento, setIntento] = useState(0);      // sube con "Intentar de nuevo"
+  const pedida = useRef(-1);                      // el intento que ya se pidió
 
+  // Pide una lección nueva al abrir la pantalla y cada vez que sube `intento`
   useEffect(() => {
-    if (pedida.current) return; // en desarrollo React ejecuta esto dos veces
-    pedida.current = true;
+    if (pedida.current === intento) return; // en desarrollo React ejecuta esto dos veces
+    pedida.current = intento;
     empezarLeccion(Number(nivelId))
       .then((d) => { setLeccion(d); setVidas(d.vidas); })
       .catch((e) => setError(e.message));
-  }, [nivelId]);
+  }, [nivelId, intento]);
+
+  // "Intentar de nuevo": todo vuelve al inicio y se pide otra lección, sin recargar la página
+  function reintentar() {
+    setLeccion(null);
+    setIndice(0);
+    setEleccion(null);
+    setArmada([]);
+    setRevision(null);
+    setFinal(null);
+    setIntento(intento + 1);
+  }
 
   if (error) {
     return (
@@ -41,7 +54,9 @@ export default function Leccion() {
     );
   }
   if (!leccion) return <p className="p-6 text-center">Cargando…</p>;
-  if (final) return <Resultado final={final} vidas={vidas} />;
+  if (final) {
+    return <Resultado final={final} vidas={vidas} total={leccion.ejercicios.length} alReintentar={reintentar} />;
+  }
 
   const total = leccion.ejercicios.length;
   const ejercicio = leccion.ejercicios[indice];
