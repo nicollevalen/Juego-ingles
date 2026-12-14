@@ -1,0 +1,1001 @@
+{
+  "info": {
+    "_postman_id": "80aaa05f-12c7-494f-a897-162f0f5c6435",
+    "name": "Juego Ingles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38665386"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "API-01 Registro correcto",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Brayan Prueba\",\r\n  \"correo\": \"brayan.prueba@correo.com\",\r\n  \"clave\": \"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-02 Registro correo repetido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Brayan Duplicado\",\r\n  \"correo\": \"brayan.prueba@correo.com\",\r\n  \"clave\": \"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-03 Registro datos inválid",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"A\",\r\n  \"correo\": \"no-es-un-correo\",\r\n  \"clave\": \"123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-04 Login correcto estudiante",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"correo\": \"brayan.prueba@correo.com\",\r\n  \"clave\": \"Password123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-05 Login clave incorrecta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"correo\": \"brayan.prueba@correo.com\",\r\n  \"clave\": \"ClaveEquivocada123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-06 Login correcto admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"correo\": \"{{adminCorreo}}\",\r\n  \"clave\": \"{{adminClave}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-07 Obtener perfil con token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/yo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "yo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-08 Obtener perfil sin token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/yo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "yo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 Niveles",
+      "item": [
+        {
+          "name": "1. API-09 Listar niveles",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-10 Crear nivel admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Nivel de prueba\", \"orden\": {{ordenNuevo}}, \"metaXp\": 150}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/niveles/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-11 Crear nivel sin permiso",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-12 Crear nivel sin token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Nivel sin token\", \"orden\": 99, \"metaXp\": 100}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/niveles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-13 Crear nivel datos inválidos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"\",\r\n  \"orden\": 0,\r\n  \"metaXp\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/niveles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-14 Consultar detalle nivel creado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles/{{nivelPruebaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "{{nivelPruebaId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-15 Editar nivel admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Nivel de prueba editado\",\r\n  \"metaXp\": 200\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/niveles/{{nivelPruebaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "{{nivelPruebaId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-16 Consultar nivel inexistente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 Ejercicios",
+      "item": [
+        {
+          "name": "API-17 Crear ejercicio escoger",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelPruebaId}},\r\n  \"tipo\": \"escoger\",\r\n  \"enunciado\": \"Selecciona 'gato' en inglés\",\r\n  \"opciones\": [\"dog\", \"cat\", \"duck\", \"frog\"],\r\n  \"correcta\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ejercicios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-18 Crear ejercicio armar",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelPruebaId}},\r\n  \"tipo\": \"armar\",\r\n  \"enunciado\": \"Arma: Yo tengo un perro\",\r\n  \"fraseCorrecta\": \"I have a dog\",\r\n  \"relleno\": [\"has\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{baseUrl}}/ejercicios",
+              "host": [
+                "{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-19 Crear ejercicio opciones repetidas",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelPruebaId}},\r\n  \"tipo\": \"escoger\",\r\n  \"enunciado\": \"Color rojo\",\r\n  \"opciones\": [\"red\", \"red\", \"blue\", \"green\"],\r\n  \"correcta\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ejercicios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-20 Editar ejercicio admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"enunciado\": \"¿Cómo se dice 'gato'?\",\r\n  \"opciones\": [\"cat\", \"dog\", \"duck\", \"frog\"],\r\n  \"correcta\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ejercicios/{{ejercicioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios",
+                "{{ejercicioId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-21 Borrar nivel con ejercicios (409)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles/{{nivelPruebaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "{{nivelPruebaId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-22 Borrar ejercicio escoger",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ejercicios/{{ejercicioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios",
+                "{{ejercicioId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-23 Borrar ejercicio arma",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ejercicios/{{ejercicioArmarId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ejercicios",
+                "{{ejercicioArmarId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-24 Borrar nivel vacío (200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles/{{nivelPruebaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "{{nivelPruebaId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-25 Borrar nivel ya eliminado (404)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/niveles/{{nivelPruebaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "niveles",
+                "{{nivelPruebaId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 Lecciones",
+      "item": [
+        {
+          "name": "API-26 Iniciar lección nivel desbloqueado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelId}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lecciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-27 Iniciar lección nivel bloqueado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelBloqueadoId}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lecciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-28 Responder primer ejercicio",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"ejercicioId\": {{primerEjercicioId}},\r\n  \"respuesta\": \"Hello\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lecciones/{{leccionId}}/respuestas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecciones",
+                "{{leccionId}}",
+                "respuestas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-29 Responder dos veces mismo ejercicio",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"ejercicioId\": {{primerEjercicioId}},\r\n  \"respuesta\": \"Hello\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lecciones/{{leccionId}}/respuestas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecciones",
+                "{{leccionId}}",
+                "respuestas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-30 Admin intenta iniciar lección",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nivelId\": {{nivelId}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lecciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecciones"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5 Progreso",
+      "item": [
+        {
+          "name": "API-31 Consultar progreso estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEstudiante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/progreso",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progreso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-32 Consultar progreso sin token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/progreso",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progreso"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
