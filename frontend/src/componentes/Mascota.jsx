@@ -6,8 +6,8 @@ import muy_triste from "../assets/mascota/muy_triste.png";
 import celebra from "../assets/mascota/celebra.png";
 
 // El único lugar que sabe cómo se ve la mascota. Si después se cambia a una mascota animada
-// (Lottie o Rive), solo se cambia este archivo. Las animaciones (animate-xxx) se definen en
-// index.css el lunes 14 (sección 3.10 de la guía).
+// (Lottie o Rive), solo se cambia este archivo. Las animaciones (animate-xxx) están en
+// index.css (sección 3.10 de la guía).
 const IMAGENES = { normal, saluda, feliz, triste, muy_triste, celebra };
 const ANIMACION = {
   normal: "animate-respirar",
