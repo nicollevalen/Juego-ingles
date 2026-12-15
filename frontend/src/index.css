@@ -4,10 +4,44 @@
   Colores del juego (son los de Tailwind; usar siempre estos para que todo combine):
   - Principal, botones y acierto: green-600 / green-700 (fondo suave green-100)
   - Error y vidas: red-500 a red-800 (fondo suave red-50 o red-100)
-  - XP y barra de avance: amber-400
+  - XP y barra de avance: amber-400 (en texto, amber-600, que se lee mejor sobre blanco)
   - Opción escogida: sky-500 (fondo suave sky-50)
   - Textos y bordes: slate-600 / slate-300 / slate-200
   Plantilla de pantalla: juego centrado y angosto (mx-auto max-w-md p-6),
   formularios max-w-sm, panel del administrador max-w-5xl.
-  La sección 3.10 de la guía agrega aquí las animaciones.
 */
+
+/* Animaciones (sección 3.10). Cada --animate-xxx crea la clase animate-xxx que usan los
+   componentes: la mascota (un movimiento por estado), el temblor del ejercicio al fallar y el
+   corazón que se rompe. */
+@theme {
+  --animate-respirar: respirar 3s ease-in-out infinite;
+  --animate-balanceo: balanceo 2.5s ease-in-out infinite;
+  --animate-salto: salto 0.6s ease-out;
+  --animate-temblor: temblor 0.4s ease-in-out;
+  --animate-encoger: encoger 0.8s ease-out forwards;
+  --animate-celebrar: salto 0.6s ease-out 3;
+  --animate-corazon-roto: corazon-roto 0.5s ease-out;
+
+  @keyframes respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  @keyframes balanceo { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes salto { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-24px); } }
+  @keyframes temblor {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  @keyframes encoger { to { transform: scale(0.85) translateY(10px); opacity: 0.8; } }
+  @keyframes corazon-roto { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
+}
+
+/* Fichas de "arma la frase" (sección 3.8) */
+.ficha {
+  @apply rounded-lg border-2 border-slate-300 bg-white px-3 py-2 text-lg shadow-sm;
+}
+
+/* Si la persona pidió "reducir movimiento" en su sistema, se quitan las animaciones
+   (el confeti también se apaga: Resultado.jsx usa disableForReducedMotion) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
