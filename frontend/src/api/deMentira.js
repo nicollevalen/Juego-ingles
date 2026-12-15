@@ -1,9 +1,11 @@
-// SERVIDOR DE MENTIRA, solo hasta el jueves 17 (sección 3.12 de la guía).
-// Imita GET /progreso, POST /lecciones y POST /lecciones/:id/respuestas de docs/api.md, con las
-// mismas reglas que el backend, para probar el juego completo sin backend. Usa los 75 ejercicios
-// reales de datos/ejercicios.csv (copiados en ejerciciosDeMentira.json).
-// Lo que se gana vive en memoria: al recargar la página todo vuelve al inicio.
-// El jueves 17 se borran este archivo y ejerciciosDeMentira.json, y cada pantalla llama a api().
+// SERVIDOR DE MENTIRA, solo hasta el viernes 18 (sección 3.12 de la guía).
+// Imita, con las mismas reglas que el backend (docs/api.md), lo que usan las pantallas:
+// - el juego: GET /progreso, POST /lecciones y POST /lecciones/:id/respuestas;
+// - el panel: GET, POST, PUT y DELETE de /niveles.
+// Usa los 75 ejercicios reales de datos/ejercicios.csv (copiados en ejerciciosDeMentira.json).
+// Todo vive en memoria: al recargar la página vuelve al inicio.
+// Al conectar la API (jue 17 y vie 18) cada pantalla llama a api() y se borran este archivo y
+// ejerciciosDeMentira.json.
 import EJERCICIOS from "./ejerciciosDeMentira.json";
 
 const XP_POR_ACIERTO = 10;
@@ -17,16 +19,20 @@ const NIVELES = [
 const xpPorNivel = { 1: 170, 2: 90 }; // como el dibujo del mapa en la idea: 260 XP en total
 const lecciones = new Map();
 let siguienteLeccion = 1;
+let siguienteNivel = 6;
 
 const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
 // Mismo error que lanza api() en cliente.js
-function fallar(estado, mensaje) {
+function fallar(estado, mensaje, detalles = []) {
   const error = new Error(mensaje);
   error.estado = estado;
-  error.detalles = [];
+  error.detalles = detalles;
   throw error;
 }
+
+const contarEjercicios = (nivelId) => EJERCICIOS.filter((e) => e.nivelId === nivelId).length;
+const porOrden = () => [...NIVELES].sort((a, b) => a.orden - b.orden);
 
 function barajar(lista) {
   const copia = [...lista];
@@ -44,8 +50,8 @@ const palabras = (frase) => frase.replace(/[.,?!¿¡]/g, "").split(/\s+/).filter
 // El primer nivel siempre está abierto; cada nivel se abre cuando el anterior queda superado.
 function nivelesDelEstudiante() {
   let anteriorSuperado = true;
-  return NIVELES
-    .map((n) => ({ ...n, totalEjercicios: EJERCICIOS.filter((e) => e.nivelId === n.id).length }))
+  return porOrden()
+    .map((n) => ({ ...n, totalEjercicios: contarEjercicios(n.id) }))
     .filter((n) => n.totalEjercicios > 0)
     .map((n) => {
       const xp = xpPorNivel[n.id] || 0;
@@ -129,4 +135,70 @@ function cerrarLeccion(leccion) {
     nivelSuperado: estadoAntes(leccion.nivelId) !== "superado" && esteNivel.estado === "superado",
     nivelDesbloqueado: nuevo ? nuevo.nombre : null,
   };
+}
+
+// ===== Panel del administrador: niveles =====
+
+// Las reglas del esquema "nivel" del backend; si algo falla, 400 con detalles por campo
+function validarNivel(datos) {
+  const detalles = [];
+  const nombre = typeof datos.nombre === "string" ? datos.nombre.trim() : "";
+  const descripcion = typeof datos.descripcion === "string" ? datos.descripcion.trim() : "";
+  if (!nombre) detalles.push({ campo: "nombre", mensaje: "El nombre es obligatorio" });
+  if (nombre.length > 60) detalles.push({ campo: "nombre", mensaje: "Máximo 60 caracteres" });
+  if (descripcion.length > 200) detalles.push({ campo: "descripcion", mensaje: "Máximo 200 caracteres" });
+  if (!Number.isInteger(datos.orden) || datos.orden <= 0) {
+    detalles.push({ campo: "orden", mensaje: "El orden debe ser mayor que 0" });
+  }
+  if (!Number.isInteger(datos.metaXp) || datos.metaXp <= 0) {
+    detalles.push({ campo: "metaXp", mensaje: "La meta de XP debe ser mayor que 0" });
+  }
+  if (detalles.length > 0) fallar(400, "Datos inválidos", detalles);
+  return { nombre, descripcion, orden: datos.orden, metaXp: datos.metaXp };
+}
+
+function buscarNivel(id) {
+  const nivel = NIVELES.find((n) => n.id === id);
+  if (!nivel) fallar(404, "Nivel no encontrado");
+  return nivel;
+}
+
+// El orden es único en la base (UNIQUE): repetirlo da 409, como en el backend
+function revisarOrden(orden, id) {
+  if (NIVELES.some((n) => n.orden === orden && n.id !== id)) fallar(409, "Ya existe un registro con ese valor");
+}
+
+// GET /api/niveles (como administrador: todos, con totalEjercicios, ordenados por "orden")
+export async function nivelesAdmin() {
+  await esperar(300);
+  return porOrden().map((n) => ({ ...n, totalEjercicios: contarEjercicios(n.id) }));
+}
+
+// POST /api/niveles
+export async function crearNivel(datos) {
+  await esperar(200);
+  const d = validarNivel(datos);
+  revisarOrden(d.orden);
+  const nivel = { id: siguienteNivel++, ...d };
+  NIVELES.push(nivel);
+  return { ...nivel };
+}
+
+// PUT /api/niveles/:id
+export async function editarNivel(id, datos) {
+  await esperar(200);
+  const d = validarNivel(datos);
+  const nivel = buscarNivel(id);
+  revisarOrden(d.orden, id);
+  Object.assign(nivel, d);
+  return { ...nivel };
+}
+
+// DELETE /api/niveles/:id (solo si no tiene ejercicios)
+export async function borrarNivel(id) {
+  await esperar(200);
+  buscarNivel(id);
+  if (contarEjercicios(id) > 0) fallar(409, "Primero borra o mueve los ejercicios de este nivel");
+  NIVELES.splice(NIVELES.findIndex((n) => n.id === id), 1);
+  return { mensaje: "Nivel borrado" };
 }

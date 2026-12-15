@@ -4,8 +4,8 @@ import Mascota from "../componentes/Mascota";
 import Vidas from "../componentes/Vidas";
 import BarraProgreso from "../componentes/BarraProgreso";
 import Resultado from "./Resultado";
-// Hasta el jueves 17: POST /lecciones y POST /lecciones/:id/respuestas del servidor de mentira
-// (src/api/deMentira.js). Jueves 17: cambiar esta línea por estas dos (e importar { api }):
+// Hasta el viernes 18: POST /lecciones y POST /lecciones/:id/respuestas del servidor de mentira
+// (src/api/deMentira.js). Viernes 18: cambiar esta línea por estas dos (e importar { api }):
 //   const empezarLeccion = (nivelId) => api("/lecciones", { metodo: "POST", cuerpo: { nivelId } });
 //   const responder = (leccionId, cuerpo) => api(`/lecciones/${leccionId}/respuestas`, { metodo: "POST", cuerpo });
 import { empezarLeccion, responder } from "../api/deMentira";
