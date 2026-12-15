@@ -20,11 +20,11 @@ CREATE TABLE IF NOT EXISTS ejercicios (
   id             SERIAL PRIMARY KEY,
   nivel_id       INTEGER NOT NULL REFERENCES niveles(id) ON DELETE RESTRICT,
   tipo           VARCHAR(10) NOT NULL CHECK (tipo IN ('escoger', 'armar')),
-  enunciado      TEXT NOT NULL,           -- pregunta (escoger) o frase en español (armar)
-  opciones       TEXT[],                  -- escoger: las 4 opciones
-  correcta       SMALLINT,                -- escoger: 1 a 4
-  frase_correcta TEXT,                    -- armar: la frase en inglés
-  relleno        TEXT[] NOT NULL DEFAULT '{}'  -- armar: 0 a 2 palabras
+  enunciado      TEXT NOT NULL,           
+  opciones       TEXT[],                  
+  correcta       SMALLINT,                
+  frase_correcta TEXT,                    
+  relleno        TEXT[] NOT NULL DEFAULT '{}'  
 );
 
 CREATE TABLE IF NOT EXISTS progreso (
@@ -38,8 +38,8 @@ CREATE TABLE IF NOT EXISTS lecciones (
   id            SERIAL PRIMARY KEY,
   usuario_id    INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
   nivel_id      INTEGER NOT NULL REFERENCES niveles(id)  ON DELETE CASCADE,
-  ejercicio_ids INTEGER[] NOT NULL,       -- los 10 ejercicios de esta lección
-  indice        INTEGER NOT NULL DEFAULT 0,   -- cuál toca responder
+  ejercicio_ids INTEGER[] NOT NULL,       
+  indice        INTEGER NOT NULL DEFAULT 0,   
   vidas         INTEGER NOT NULL DEFAULT 3,
   aciertos      INTEGER NOT NULL DEFAULT 0,
   terminada     BOOLEAN NOT NULL DEFAULT false,

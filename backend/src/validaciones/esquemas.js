@@ -47,7 +47,7 @@ function validarEjercicio(datos){
 
 const respuesta = z.object({
     ejercicioId: z.number().int().positive(),
-    respuest: z.union([z.string(), z.array(z.string())]),
+    respuesta: z.union([z.string(), z.array(z.string())]),
 });
 
 module.exports = {id, registro, login, nivel, validarEjercicio, respuesta}
