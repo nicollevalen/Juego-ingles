@@ -5,7 +5,7 @@ const id = z.coerce.number().int().positive("El id debe ser un número positivo"
 const registro = z.object({
     nombre: z.string().trim().min(2, "Escribe tu nombre").max(80),
     correo: z.string().trim().toLowerCase().email("Correo no válido"),
-    clave: z.string().min(8, "La contraseña debe tenernal menos 8 caracteres").max(70),
+    clave: z.string().min(8, "La contraseña debe tener al menos 8 caracteres").max(72),
 });
 
 const login = z.object({
