@@ -1,5 +1,6 @@
 # Arquitectura, Aprovisionamiento y Seguridad en la Nube (AWS Free Plan) — `juego-ingles`
 
+
 ## 1. Selección del Proveedor Cloud y Política de Costo Cero
 
 Para el despliegue productivo de la aplicación Full-Stack se seleccionó **Amazon Web Services (AWS)** en la región **`us-east-2` (Estados Unidos — Ohio, Zona de Disponibilidad `us-east-2c`)**, operando bajo el esquema **AWS Free Plan**. A diferencia de cuentas tradicionales de pago por uso, el *Free Plan* garantiza por política de plataforma **facturación estricta de $0.00 USD**: la infraestructura consume exclusivamente de la bolsa promocional verificada de **120.00 USD en créditos gratuitos** (vigentes por 6 meses) sin posibilidad de cargos automáticos a tarjeta bancaria.
@@ -20,7 +21,7 @@ Para el despliegue productivo de la aplicación Full-Stack se seleccionó **Amaz
 
 ## 3. Topología de Despliegue Cloud
 
-![Diagrama de Arquitectura Cloud AWS](docs/diagramas/04-arquitectura-nube-aws.png)
+![Diagrama de Arquitectura Cloud AWS](./diagramas/04-arquitectura-nube-aws.png)
 
 ---
 
@@ -43,19 +44,27 @@ Para el despliegue productivo de la aplicación Full-Stack se seleccionó **Amaz
 ## 5. Evidencias Operativas de Aprovisionamiento y Despliegue
 
 ### 5.1 Controles Preventivos de Seguridad (MFA) y Presupuesto (AWS Budgets)
-![MFA Activo](docs/capturas/nube/07-aws-mfa-activo.png)
-![Alerta de Presupuesto 10 USD](docs/capturas/nube/06-aws-budgets-10usd.png)
+
+![MFA Activo](./capturas/nube/07-aws-mfa-activo.png)
+
+![Alerta de Presupuesto 10 USD](./capturas/nube/06-aws-budgets-10usd.png)
 
 ### 5.2 Instancia EC2 en Ejecución (`52.14.237.22`) y Security Group (`juego-ingles-sg`)
-![Instancia EC2 Running](docs/capturas/nube/01-ec2-running.png)
-![Reglas Security Group](docs/capturas/nube/02-security-group.png)
+
+![Instancia EC2 Running](./capturas/nube/01-ec2-running.png)
+
+![Reglas Security Group](./capturas/nube/02-security-group.png)
 
 ### 5.3 Orquestación Docker Compose y Verificación Pública de Salud
-![Contenedores Docker Activos](docs/capturas/nube/03-docker-compose-ps.png)
-![Healthcheck API Salud](docs/capturas/nube/04-api-salud.png)
 
-* **URL Pública de la Aplicación Web:** http://52.14.237.22
-* **Endpoint Público de Verificación de Salud (`Healthcheck`):** http://52.14.237.22/api/salud
+*(En proceso de captura tras ejecución de contenedores en `52.14.237.22`)*
+
+![Contenedores Docker Activos](./capturas/nube/03-docker-compose-ps.png)
+
+![Healthcheck API Salud](./capturas/nube/04-api-salud.png)
+
+* **URL Pública de la Aplicación Web:** [http://52.14.237.22](http://52.14.237.22)
+* **Endpoint Público de Verificación de Salud (`Healthcheck`):** [http://52.14.237.22/api/salud](http://52.14.237.22/api/salud)
 
 ---
 
@@ -69,4 +78,4 @@ Para el despliegue productivo de la aplicación Full-Stack se seleccionó **Amaz
 | Transferencia de Red | Tráfico saliente (< 5 GB/mes) | 0.00 USD / mes | Nivel gratuito mensual AWS hasta 100 GB (**$0.00 USD**) |
 | **Total Estimado** | **Operación Full-Stack continua** | **~12.50 USD / mes** | **Cubierto por $120.00 USD de crédito (~10.4% mensual) — Factura: $0.00 USD** |
 
-![Créditos y Facturación Costo Cero](docs/capturas/nube/05-creditos-costo-cero.png)
+![Créditos y Facturación Costo Cero](./capturas/nube/05-creditos-costo-cero.png)
