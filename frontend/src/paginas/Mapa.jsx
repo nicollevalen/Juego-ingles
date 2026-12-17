@@ -3,10 +3,10 @@ import { useNavigate } from "react-router";
 import { useSesion } from "../sesion/Sesion";
 import BarraProgreso from "../componentes/BarraProgreso";
 import Mascota from "../componentes/Mascota";
-// Hasta el jueves 17: GET /api/progreso del servidor de mentira (src/api/deMentira.js).
-// Jueves 17: cambiar esta línea por  const pedirProgreso = () => api("/progreso");
-// (e importar { api } de "../api/cliente").
-import { progreso as pedirProgreso } from "../api/deMentira";
+import { api } from "../api/cliente";
+
+// GET /api/progreso: XP total y los niveles con su estado (docs/api.md)
+const pedirProgreso = () => api("/progreso");
 
 const MENSAJE_BLOQUEADO = "Supera el nivel anterior para desbloquearlo";
 

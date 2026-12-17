@@ -1,6 +1,6 @@
 // SERVIDOR DE MENTIRA, solo hasta el viernes 18 (sección 3.12 de la guía).
 // Imita, con las mismas reglas que el backend (docs/api.md), lo que usan las pantallas:
-// - el juego: GET /progreso, POST /lecciones y POST /lecciones/:id/respuestas;
+// - el juego: POST /lecciones y POST /lecciones/:id/respuestas (el mapa ya usa la API real);
 // - el panel: GET, POST, PUT y DELETE de /niveles, GET /niveles/:id, GET /niveles/:id/ejercicios
 //   y POST, PUT y DELETE de /ejercicios.
 // Usa los 75 ejercicios reales de datos/ejercicios.csv (copiados en ejerciciosDeMentira.json).
@@ -73,13 +73,6 @@ function paraEstudiante(e) {
     id: e.id, tipo: e.tipo, enunciado: e.enunciado,
     fichas: barajar([...palabras(e.fraseCorrecta), ...e.relleno]),
   };
-}
-
-// GET /api/progreso
-export async function progreso() {
-  await esperar(300);
-  const niveles = nivelesDelEstudiante();
-  return { xpTotal: niveles.reduce((suma, n) => suma + n.xp, 0), niveles };
 }
 
 // POST /api/lecciones
