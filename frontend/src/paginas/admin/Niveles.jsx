@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useSesion } from "../../sesion/Sesion";
 import Campo from "../../componentes/Campo";
-// Hasta el viernes 18: los niveles del servidor de mentira (src/api/deMentira.js).
-// Viernes 18: cambiar esta línea por estas cuatro (e importar { api } de "../../api/cliente"):
-//   const pedirNiveles = () => api("/niveles");
-//   const crearNivel = (datos) => api("/niveles", { metodo: "POST", cuerpo: datos });
-//   const editarNivel = (id, datos) => api(`/niveles/${id}`, { metodo: "PUT", cuerpo: datos });
-//   const borrarNivel = (id) => api(`/niveles/${id}`, { metodo: "DELETE" });
-import { nivelesAdmin as pedirNiveles, crearNivel, editarNivel, borrarNivel } from "../../api/deMentira";
+import { api } from "../../api/cliente";
+
+// GET, POST, PUT y DELETE de /api/niveles (docs/api.md)
+const pedirNiveles = () => api("/niveles");
+const crearNivel = (datos) => api("/niveles", { metodo: "POST", cuerpo: datos });
+const editarNivel = (id, datos) => api(`/niveles/${id}`, { metodo: "PUT", cuerpo: datos });
+const borrarNivel = (id) => api(`/niveles/${id}`, { metodo: "DELETE" });
 
 // Las mismas reglas del backend (docs/api.md) y, además, que el orden no lo use otro nivel
 function validar(f, niveles, id) {

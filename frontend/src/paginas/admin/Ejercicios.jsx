@@ -2,18 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useSesion } from "../../sesion/Sesion";
 import Campo from "../../componentes/Campo";
-// Hasta el viernes 18: el servidor de mentira (src/api/deMentira.js).
-// Viernes 18: cambiar esta línea por estas seis (e importar { api } de "../../api/cliente"):
-//   const nivelAdmin = (id) => api(`/niveles/${id}`);
-//   const ejerciciosDelNivel = (id) => api(`/niveles/${id}/ejercicios`);
-//   const pedirNiveles = () => api("/niveles");
-//   const crearEjercicio = (datos) => api("/ejercicios", { metodo: "POST", cuerpo: datos });
-//   const editarEjercicio = (id, datos) => api(`/ejercicios/${id}`, { metodo: "PUT", cuerpo: datos });
-//   const borrarEjercicio = (id) => api(`/ejercicios/${id}`, { metodo: "DELETE" });
-import {
-  nivelAdmin, ejerciciosDelNivel, nivelesAdmin as pedirNiveles,
-  crearEjercicio, editarEjercicio, borrarEjercicio,
-} from "../../api/deMentira";
+import { api } from "../../api/cliente";
+
+// GET /api/niveles/:id, GET /api/niveles/:id/ejercicios, GET /api/niveles
+// y POST, PUT y DELETE de /api/ejercicios (docs/api.md)
+const nivelAdmin = (id) => api(`/niveles/${id}`);
+const ejerciciosDelNivel = (id) => api(`/niveles/${id}/ejercicios`);
+const pedirNiveles = () => api("/niveles");
+const crearEjercicio = (datos) => api("/ejercicios", { metodo: "POST", cuerpo: datos });
+const editarEjercicio = (id, datos) => api(`/ejercicios/${id}`, { metodo: "PUT", cuerpo: datos });
+const borrarEjercicio = (id) => api(`/ejercicios/${id}`, { metodo: "DELETE" });
 
 const TIPOS = { escoger: "Escoger la respuesta", armar: "Armar la frase" };
 const VACIO = { tipo: "escoger", enunciado: "", opciones: ["", "", "", ""], correcta: "1", fraseCorrecta: "", relleno: ["", ""] };
