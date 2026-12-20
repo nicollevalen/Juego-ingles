@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import normal from "../assets/mascota/normal.png";
 import saluda from "../assets/mascota/saluda.png";
 import feliz from "../assets/mascota/feliz.png";
@@ -18,7 +19,23 @@ const ANIMACION = {
   celebra: "animate-celebrar",
 };
 
+// La primera vez que aparece la mascota (en el mapa) se descargan en segundo plano las imágenes
+// de todos los estados. Así, en la lección ya están listas: las animaciones al acertar o fallar
+// duran menos de un segundo y, si la imagen llega tarde, no se alcanzan a ver. Van con prioridad
+// baja para no frenar las llamadas a la API. Se guardan en la lista para que no se descarten.
+const precargadas = [];
+function precargarEstados() {
+  if (precargadas.length > 0) return;
+  for (const src of Object.values(IMAGENES)) {
+    const imagen = new Image();
+    imagen.fetchPriority = "low";
+    imagen.src = src;
+    precargadas.push(imagen);
+  }
+}
+
 export default function Mascota({ estado = "normal", tamano = 140 }) {
+  useEffect(precargarEstados, []);
   return (
     <img
       key={estado} // al cambiar de estado se vuelve a montar y la animación arranca de nuevo
