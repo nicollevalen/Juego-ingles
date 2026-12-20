@@ -79,3 +79,19 @@ Para el despliegue productivo de la aplicación Full-Stack se seleccionó **Amaz
 | **Total Estimado** | **Operación Full-Stack continua** | **~12.50 USD / mes** | **Cubierto por $120.00 USD de crédito (~10.4% mensual) — Factura: $0.00 USD** |
 
 ![Créditos y Facturación Costo Cero](./capturas/nube/05-creditos-costo-cero.png)
+
+### 6.1 Seguimiento Real de Consumo FinOps — Cierre Semana 2 (Corte: 20 de diciembre de 2026)
+
+De acuerdo con el reporte exportado de **AWS Cost Explorer** (`2026-12-01` a `2026-12-20`) y el panel de facturación del **AWS Free Plan**, tras el aprovisionamiento y operación continua 24/7 de la infraestructura Full-Stack en `us-east-2`, el estado financiero auditado es el siguiente:
+
+| Categoría en AWS Cost Explorer | Servicio Técnico Asociado | Consumo Bruto Acumulado (USD) | Participación (%) | Importe Facturado a Tarjeta |
+| :--- | :--- | :---: | :---: | :---: |
+| **EC2 - Instancias** | Instancia `t3.micro` (`juego-ingles`, Ubuntu 24.04) | $0.9984 USD | 60.47% | **$0.00 USD** (Cubierto por créditos) |
+| **Amazon VPC** | Dirección IPv4 Pública Elástica (`52.14.237.22`) | $0.4888 USD | 29.60% | **$0.00 USD** (Cubierto por créditos) |
+| **EC2 - Otros** | Volumen SSD Amazon EBS `gp3` (`16 GiB`) | $0.1617 USD | 9.79% | **$0.00 USD** (Cubierto por créditos) |
+| **Servicios Auxiliares AWS** | Trazas menores de validación (`S3` / `KMS` / otros) | $0.0022 USD | 0.14% | **$0.00 USD** (Cubierto por créditos) |
+| **Total Corte Dic 20, 2026** | **Créditos restantes: $118.21 USD (171 días vigentes)** | **$1.6512 USD** | **100.00%** | **$0.00 USD (Política Costo Cero)** |
+
+![Control Semanal de Créditos y Saldo $0.00 - Domingo 20](./capturas/nube/08-creditos-semana2-dom20.png)
+
+![Desglose de Consumo por Servicio en AWS Cost Explorer](./capturas/nube/08b-cost-explorer-desglose-dom20.png)
