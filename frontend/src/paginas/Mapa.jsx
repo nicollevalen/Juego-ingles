@@ -117,15 +117,15 @@ function TarjetaNivel({ nivel, onClick }) {
       <span className="min-w-0 flex-1">
         <span className="block font-bold">{nivel.orden}. {nivel.nombre}</span>
         {nivel.estado === "superado" && (
-          <span className="block text-sm text-green-700">Superado · puedes seguir practicando</span>
+          <span className="block text-green-700">Superado · puedes seguir practicando</span>
         )}
         {nivel.estado === "abierto" && (
           <span className="mt-2 flex items-center gap-3">
             <BarraProgreso valor={nivel.xp} maximo={nivel.metaXp} />
-            <span className="shrink-0 text-sm text-slate-600">{nivel.xp} / {nivel.metaXp} XP</span>
+            <span className="shrink-0 text-slate-600">{nivel.xp} / {nivel.metaXp} XP</span>
           </span>
         )}
-        {nivel.estado === "bloqueado" && <span className="block text-sm">Bloqueado</span>}
+        {nivel.estado === "bloqueado" && <span className="block">Bloqueado</span>}
       </span>
     </button>
   );

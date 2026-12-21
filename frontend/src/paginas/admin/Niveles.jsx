@@ -94,15 +94,15 @@ export default function AdminNiveles() {
   const acciones = (n) => (
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick={() => navegar(`/admin/niveles/${n.id}`)} aria-label={`Ver ejercicios de ${n.nombre}`}
-        className="rounded-lg bg-green-600 px-3 py-1.5 text-sm font-bold text-white hover:bg-green-700">
+        className="rounded-lg bg-green-600 px-3 py-1.5 font-bold text-white hover:bg-green-700">
         Ver ejercicios
       </button>
       <button type="button" onClick={() => editar(n)} aria-label={`Editar ${n.nombre}`}
-        className="rounded-lg border-2 border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-100">
+        className="rounded-lg border-2 border-slate-300 px-3 py-1 font-medium hover:bg-slate-100">
         Editar
       </button>
       <button type="button" onClick={() => borrar(n)} aria-label={`Borrar ${n.nombre}`}
-        className="rounded-lg border-2 border-red-200 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-50">
+        className="rounded-lg border-2 border-red-200 px-3 py-1 font-medium text-red-700 hover:bg-red-50">
         Borrar
       </button>
     </div>
@@ -150,7 +150,7 @@ export default function AdminNiveles() {
           {/* Computador: tabla */}
           <table className="hidden w-full text-left md:table">
             <thead>
-              <tr className="border-b-2 border-slate-200 text-sm text-slate-500">
+              <tr className="border-b-2 border-slate-200 text-slate-500">
                 <th className="py-2 pr-4">Orden</th>
                 <th className="py-2 pr-4">Nombre</th>
                 <th className="py-2 pr-4">Ejercicios</th>
@@ -164,7 +164,7 @@ export default function AdminNiveles() {
                   <td className="py-3 pr-4 font-bold">{n.orden}</td>
                   <td className="py-3 pr-4">
                     <p className="font-medium">{n.nombre}</p>
-                    {n.descripcion && <p className="text-sm text-slate-500">{n.descripcion}</p>}
+                    {n.descripcion && <p className="text-slate-500">{n.descripcion}</p>}
                   </td>
                   <td className="py-3 pr-4">{n.totalEjercicios}</td>
                   <td className="py-3 pr-4 whitespace-nowrap">{n.metaXp} XP</td>
@@ -179,8 +179,8 @@ export default function AdminNiveles() {
             {niveles.map((n) => (
               <li key={n.id} className="rounded-xl border-2 border-slate-200 p-4">
                 <p className="font-bold">{n.orden}. {n.nombre}</p>
-                {n.descripcion && <p className="text-sm text-slate-500">{n.descripcion}</p>}
-                <p className="mt-1 text-sm text-slate-600">
+                {n.descripcion && <p className="text-slate-500">{n.descripcion}</p>}
+                <p className="mt-1 text-slate-600">
                   {plural(n.totalEjercicios, "ejercicio")} · meta {n.metaXp} XP
                 </p>
                 <div className="mt-3">{acciones(n)}</div>

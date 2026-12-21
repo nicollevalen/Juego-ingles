@@ -35,6 +35,17 @@
   @keyframes corazon-roto { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
 }
 
+/* Todo lo que se toca mide al menos 44 × 44 px, el tamaño de la yema de un dedo (sección 3.14):
+   botones (también la ✕ de la lección y las fichas de una palabra corta como "is"), listas,
+   campos y las opciones de radio del panel, que se tocan por su etiqueta. Va en la capa base:
+   las clases de Tailwind de cada botón pueden agrandarlo, pero no dejarlo más chico. */
+@layer base {
+  button, select, input:not([type="checkbox"], [type="radio"]), label:has(> input[type="radio"]) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
 /* Fichas de "arma la frase" (sección 3.8) */
 .ficha {
   @apply rounded-lg border-2 border-slate-300 bg-white px-3 py-2 text-lg shadow-sm;

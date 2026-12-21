@@ -60,7 +60,7 @@ export default function Registro() {
           {enviando ? "Creando…" : "Crear cuenta"}
         </button>
       </form>
-      <p className="mt-4 text-center">¿Ya tienes cuenta? <Link to="/ingresar" className="text-green-700 underline">Ingresa</Link></p>
+      <p className="mt-4 text-center">¿Ya tienes cuenta? <Link to="/ingresar" className="inline-block py-2.5 text-green-700 underline">Ingresa</Link></p>
     </main>
   );
 }

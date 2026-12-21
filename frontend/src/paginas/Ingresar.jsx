@@ -53,7 +53,7 @@ export default function Ingresar() {
           {enviando ? "Entrando…" : "Entrar"}
         </button>
       </form>
-      <p className="mt-4 text-center">¿No tienes cuenta? <Link to="/registro" className="text-green-700 underline">Créala aquí</Link></p>
+      <p className="mt-4 text-center">¿No tienes cuenta? <Link to="/registro" className="inline-block py-2.5 text-green-700 underline">Créala aquí</Link></p>
     </main>
   );
 }

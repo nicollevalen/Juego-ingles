@@ -183,11 +183,11 @@ export default function AdminEjercicios() {
                   <TarjetaEjercicio ejercicio={e} numero={i + 1} />
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" onClick={() => editar(e)} aria-label={`Editar ejercicio ${i + 1}`}
-                      className="rounded-lg border-2 border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-100">
+                      className="rounded-lg border-2 border-slate-300 px-3 py-1 font-medium hover:bg-slate-100">
                       Editar
                     </button>
                     <button type="button" onClick={() => borrar(e)} aria-label={`Borrar ejercicio ${i + 1}`}
-                      className="rounded-lg border-2 border-red-200 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-50">
+                      className="rounded-lg border-2 border-red-200 px-3 py-1 font-medium text-red-700 hover:bg-red-50">
                       Borrar
                     </button>
                   </div>
@@ -213,10 +213,10 @@ export default function AdminEjercicios() {
 function TarjetaEjercicio({ ejercicio: e, numero }) {
   return (
     <>
-      <p className="text-sm text-slate-500">{numero}. {TIPOS[e.tipo]}</p>
+      <p className="text-slate-500">{numero}. {TIPOS[e.tipo]}</p>
       <p className="font-bold">{e.tipo === "armar" ? `Traduce: "${e.enunciado}"` : e.enunciado}</p>
       {e.tipo === "escoger" ? (
-        <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+        <ul className="mt-2 flex flex-wrap gap-2">
           {e.opciones.map((o, i) => (
             <li key={i} className={`rounded-lg border-2 px-2 py-1 ${
               i + 1 === e.correcta ? "border-green-600 bg-green-100 font-bold text-green-800" : "border-slate-200"}`}>
@@ -225,7 +225,7 @@ function TarjetaEjercicio({ ejercicio: e, numero }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-sm">
+        <p className="mt-2">
           <span className="rounded-lg border-2 border-green-600 bg-green-100 px-2 py-1 font-bold text-green-800">
             {e.fraseCorrecta}
           </span>
@@ -245,7 +245,7 @@ function Lista({ etiqueta, valor, onChange, error, children }) {
         className={`w-full rounded-lg border-2 bg-white p-3 ${error ? "border-red-500" : "border-slate-300"}`}>
         {children}
       </select>
-      {error && <span className="mt-1 block text-sm text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-red-600">{error}</span>}
     </label>
   );
 }
@@ -334,7 +334,7 @@ function FormularioEjercicio({ inicial, id, niveles, alGuardar, alCancelar }) {
                 <option key={i} value={i + 1}>Opción {i + 1}{o.trim() ? ` (${o.trim()})` : ""}</option>
               ))}
             </Lista>
-            {errores.opciones && <p role="alert" className="text-sm text-red-600 md:col-span-2">{errores.opciones}</p>}
+            {errores.opciones && <p role="alert" className="text-red-600 md:col-span-2">{errores.opciones}</p>}
           </>
         ) : (
           <>
@@ -346,8 +346,8 @@ function FormularioEjercicio({ inicial, id, niveles, alGuardar, alCancelar }) {
               <Campo key={i} etiqueta={`Palabra de relleno ${i + 1} (opcional)`} valor={r}
                 onChange={cambiarEn("relleno", i)} error={errores[`relleno.${i}`]} />
             ))}
-            {errores.relleno && <p role="alert" className="text-sm text-red-600 md:col-span-2">{errores.relleno}</p>}
-            <p className="text-sm text-slate-600 md:col-span-2">
+            {errores.relleno && <p role="alert" className="text-red-600 md:col-span-2">{errores.relleno}</p>}
+            <p className="text-slate-600 md:col-span-2">
               El estudiante ve las palabras de la frase y las de relleno revueltas, y arma la frase.
             </p>
           </>

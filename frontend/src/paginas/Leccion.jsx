@@ -115,7 +115,7 @@ export default function Leccion() {
         <BarraProgreso valor={indice + (revision ? 1 : 0)} maximo={total} />
         <Vidas cantidad={vidas} />
       </header>
-      <p className="mt-1 mb-4 text-right text-sm text-slate-500">Pregunta {indice + 1}/{total}</p>
+      <p className="mt-1 mb-4 text-right text-slate-500">Pregunta {indice + 1}/{total}</p>
 
       <section key={indice} className={revision && !revision.correcta ? "animate-temblor" : ""}>
         <div className="mb-6 flex items-center gap-3">
