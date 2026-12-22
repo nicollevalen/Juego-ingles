@@ -54,8 +54,8 @@ export default function Mapa() {
   return (
     <main className="mx-auto max-w-md p-6">
       <header className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">Hola, {primerNombre}</h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold break-words">Hola, {primerNombre}</h1>
           {progreso && (
             <p className="mt-1 text-lg font-bold text-amber-500">
               <span aria-hidden="true">⭐</span> {progreso.xpTotal} XP

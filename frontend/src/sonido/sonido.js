@@ -25,7 +25,7 @@ let preparado = false;
 let contexto = null;
 const sonidos = {}; // nombre -> sonido ya descargado y listo para tocar
 let quiereMusica = false; // lo que pide la pantalla actual (MusicaDeFondo)
-let musicaSonando = null; // { fuente, volumen } mientras suena
+let musicaSonando = null; // { fuente, volumen, apagando } mientras suena (o se está apagando)
 let silenciado = leerSilencio();
 const avisos = new Set(); // los BotonSonido que hay que redibujar al cambiar el silencio
 
@@ -41,7 +41,25 @@ function leerSilencio() {
 export function prepararSonido() {
   if (preparado) return;
   preparado = true;
+  esperarToque();
+  document.addEventListener("visibilitychange", alCambiarVisibilidad);
+}
+
+function esperarToque() {
+  // addEventListener no repite la misma función, así que se puede llamar varias veces
   for (const t of TOQUES) window.addEventListener(t, despertar, { capture: true, passive: true });
+}
+
+// Al cambiar de pestaña o de app, el sonido se pausa (no sigue el piano de fondo ni gasta batería)
+// y al volver se reanuda. Si el navegador no deja reanudarlo sin un toque, el siguiente toque lo hace.
+function alCambiarVisibilidad() {
+  if (!contexto) return;
+  if (document.hidden) {
+    contexto.suspend().catch(() => {});
+  } else {
+    contexto.resume().catch(() => {});
+    esperarToque();
+  }
 }
 
 // En cada toque hasta que el sonido quede en marcha (en celular, el primer pointerdown todavía no
@@ -50,6 +68,11 @@ function despertar() {
   try {
     if (!contexto) {
       contexto = new AudioContext();
+      // En iPhone el sonido se suspende o se interrumpe al bloquear la pantalla o con una llamada:
+      // se vuelve a esperar un toque para despertarlo
+      contexto.onstatechange = () => {
+        if (contexto.state !== "running" && !document.hidden) esperarToque();
+      };
       descargarTodo();
     }
     if (contexto.state === "running") return dejarDeEsperar();
@@ -102,36 +125,64 @@ export function musica(prender) {
 }
 
 function empezarMusica() {
-  if (!quiereMusica || silenciado || !contexto || !sonidos.musica || musicaSonando) return;
+  if (!quiereMusica || silenciado || !contexto || !sonidos.musica) return;
+  if (musicaSonando) {
+    // Si se estaba apagando (la persona volvió enseguida), la misma música vuelve a subir: nunca
+    // suenan dos pianos a la vez
+    if (musicaSonando.apagando) subirVolumen(musicaSonando);
+    return;
+  }
   try {
     const fuente = contexto.createBufferSource();
     fuente.buffer = sonidos.musica;
     fuente.loop = true; // se repite sin cortes
     const volumen = contexto.createGain();
-    const ahora = contexto.currentTime;
-    volumen.gain.setValueAtTime(0, ahora);
-    volumen.gain.linearRampToValueAtTime(VOLUMEN.musica, ahora + 1.5);
+    volumen.gain.value = 0;
     fuente.connect(volumen).connect(contexto.destination);
     fuente.start();
-    musicaSonando = { fuente, volumen };
+    musicaSonando = { fuente, volumen, apagando: null };
+    llevarVolumen(musicaSonando, VOLUMEN.musica, 1.5);
   } catch {
     /* sin música */
   }
 }
 
-function pararMusica(segundos) {
-  if (!musicaSonando) return;
-  const { fuente, volumen } = musicaSonando;
-  musicaSonando = null;
+// Lleva el volumen de la música desde donde esté hasta `destino`, en `segundos`
+function llevarVolumen({ volumen }, destino, segundos) {
+  const ahora = contexto.currentTime;
+  volumen.gain.cancelScheduledValues(ahora);
+  volumen.gain.setValueAtTime(volumen.gain.value, ahora);
+  volumen.gain.linearRampToValueAtTime(destino, ahora + segundos);
+}
+
+function subirVolumen(m) {
+  clearTimeout(m.apagando);
+  m.apagando = null;
   try {
-    const ahora = contexto.currentTime;
-    volumen.gain.cancelScheduledValues(ahora);
-    volumen.gain.setValueAtTime(volumen.gain.value, ahora);
-    volumen.gain.linearRampToValueAtTime(0, ahora + segundos);
-    fuente.stop(ahora + segundos);
+    llevarVolumen(m, VOLUMEN.musica, 1.5);
+  } catch {
+    /* sin música */
+  }
+}
+
+// Baja la música y la detiene al terminar de bajar. Se detiene con un reloj que se puede
+// cancelar: si la persona vuelve antes al mapa, la misma música vuelve a subir (empezarMusica)
+function pararMusica(segundos) {
+  const m = musicaSonando;
+  if (!m || m.apagando) return;
+  try {
+    llevarVolumen(m, 0, segundos);
   } catch {
     /* ya estaba parada */
   }
+  m.apagando = setTimeout(() => {
+    if (musicaSonando === m) musicaSonando = null;
+    try {
+      m.fuente.stop();
+    } catch {
+      /* ya estaba parada */
+    }
+  }, segundos * 1000);
 }
 
 // El botón 🔊/🔇: apaga y prende todo (música y efectos) y lo recuerda en el navegador
