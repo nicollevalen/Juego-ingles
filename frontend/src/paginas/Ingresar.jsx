@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { api } from "../api/cliente";
 import { useSesion } from "../sesion/Sesion";
 import Campo from "../componentes/Campo";
+import FondoPalabras from "../componentes/FondoPalabras";
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -43,7 +44,7 @@ export default function Ingresar() {
   }
 
   return (
-    <main className="mx-auto max-w-sm p-6">
+    <FondoPalabras saludo={<>Hello! 👋<br />¿Listo para aprender?</>}>
       <h1 className="mb-6 text-2xl font-bold">Inicia sesión</h1>
       <form onSubmit={enviar} noValidate className="space-y-4">
         <Campo etiqueta="Correo" tipo="email" valor={form.correo} onChange={cambiar("correo")} error={errores.correo} autoComplete="email" />
@@ -54,6 +55,6 @@ export default function Ingresar() {
         </button>
       </form>
       <p className="mt-4 text-center">¿No tienes cuenta? <Link to="/registro" className="inline-block py-2.5 text-green-700 underline">Créala aquí</Link></p>
-    </main>
+    </FondoPalabras>
   );
 }
