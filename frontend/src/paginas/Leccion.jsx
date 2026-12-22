@@ -6,6 +6,7 @@ import BarraProgreso from "../componentes/BarraProgreso";
 import BotonSonido from "../componentes/BotonSonido";
 import Resultado from "./Resultado";
 import { api } from "../api/cliente";
+import { tocar } from "../sonido/sonido";
 
 // POST /api/lecciones y POST /api/lecciones/:id/respuestas (docs/api.md)
 const empezarLeccion = (nivelId) => api("/lecciones", { metodo: "POST", cuerpo: { nivelId } });
@@ -73,6 +74,7 @@ export default function Leccion() {
     try {
       const r = await responder(leccion.leccionId, { ejercicioId: ejercicio.id, respuesta });
       setRevision(r);
+      tocar(r.correcta ? "acierto" : "corazon");
       setVidas(r.vidas);
     } catch (e) {
       setError(e.message);
@@ -82,7 +84,11 @@ export default function Leccion() {
   }
 
   function continuar() {
-    if (revision.terminada) { setFinal(revision.final); return; }
+    if (revision.terminada) {
+      tocar(revision.vidas === 0 ? "sinVidas" : "fin");
+      setFinal(revision.final);
+      return;
+    }
     setIndice(indice + 1);
     setEleccion(null);
     setArmada([]);
@@ -131,7 +137,7 @@ export default function Leccion() {
           <div className="grid grid-cols-2 gap-3">
             {ejercicio.opciones.map((op) => (
               <button type="button" key={op} disabled={!!revision} aria-pressed={eleccion === op}
-                onClick={() => setEleccion(op)}
+                onClick={() => { tocar("ficha"); setEleccion(op); }}
                 className={`rounded-xl border-2 p-4 text-lg font-medium ${estiloOpcion(op)}`}>
                 {op}<span aria-hidden="true">{marca(op)}</span>
               </button>
@@ -144,7 +150,7 @@ export default function Leccion() {
                 revision ? (revision.correcta ? "border-green-600" : "border-red-500") : "border-slate-300"}`}>
               {armada.map((i, pos) => (
                 <button type="button" key={i} disabled={!!revision} className="ficha"
-                  onClick={() => setArmada(armada.filter((_, p) => p !== pos))}>
+                  onClick={() => { tocar("ficha"); setArmada(armada.filter((_, p) => p !== pos)); }}>
                   {ejercicio.fichas[i]}
                 </button>
               ))}
@@ -152,7 +158,7 @@ export default function Leccion() {
             <div aria-label="Fichas disponibles" className="flex flex-wrap gap-2">
               {ejercicio.fichas.map((f, i) => (armada.includes(i) ? null : (
                 <button type="button" key={i} disabled={!!revision} className="ficha"
-                  onClick={() => setArmada([...armada, i])}>
+                  onClick={() => { tocar("ficha"); setArmada([...armada, i]); }}>
                   {f}
                 </button>
               )))}
