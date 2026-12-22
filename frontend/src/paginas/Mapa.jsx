@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useSesion } from "../sesion/Sesion";
 import BarraProgreso from "../componentes/BarraProgreso";
 import Mascota from "../componentes/Mascota";
+import BotonSonido from "../componentes/BotonSonido";
 import { api } from "../api/cliente";
 
 // GET /api/progreso: XP total y los niveles con su estado (docs/api.md)
@@ -61,10 +62,13 @@ export default function Mapa() {
             </p>
           )}
         </div>
-        <button type="button" onClick={cerrarSesion}
-          className="rounded-lg border-2 border-slate-300 px-4 py-2 font-medium text-slate-600 hover:bg-slate-100">
-          Salir
-        </button>
+        <div className="flex items-center gap-2">
+          <BotonSonido />
+          <button type="button" onClick={cerrarSesion}
+            className="rounded-lg border-2 border-slate-300 px-4 py-2 font-medium text-slate-600 hover:bg-slate-100">
+            Salir
+          </button>
+        </div>
       </header>
 
       <div className="mt-4 flex justify-center">

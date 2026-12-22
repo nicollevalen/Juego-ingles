@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router";
 import Mascota from "../componentes/Mascota";
 import Vidas from "../componentes/Vidas";
 import BarraProgreso from "../componentes/BarraProgreso";
+import BotonSonido from "../componentes/BotonSonido";
 import Resultado from "./Resultado";
 import { api } from "../api/cliente";
 
@@ -114,6 +115,7 @@ export default function Leccion() {
         <button type="button" onClick={salir} aria-label="Salir de la lección" className="text-2xl text-slate-500">✕</button>
         <BarraProgreso valor={indice + (revision ? 1 : 0)} maximo={total} />
         <Vidas cantidad={vidas} />
+        <BotonSonido />
       </header>
       <p className="mt-1 mb-4 text-right text-slate-500">Pregunta {indice + 1}/{total}</p>
 
